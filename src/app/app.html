@@ -1,0 +1,100 @@
+<div class="container">
+  <header class="header">
+    <h1>{{ title }}</h1>
+    <p>Добро пожаловать в {{ cityInfo.name }}, {{ userName }}!</p>
+  </header>
+
+  <div class="section">
+    <h2>📊 Основная информация</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>Население:</strong> 
+        <span [textContent]="cityInfo.population | number"></span> человек
+      </div>
+      <div class="info-item">
+        <strong>Год основания:</strong> {{ cityInfo.founded }}
+      </div>
+      <div class="info-item">
+        <strong>Возраст города:</strong> {{ cityAge }} лет
+      </div>
+      <div class="info-item">
+        <strong>Площадь:</strong> {{ cityInfo.area }} км²
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>👤 Ваше имя</h2>
+    <input type="text" [(ngModel)]="userName" placeholder="Введите ваше имя" class="form-control">
+    <p>Приветствуем, {{ userName }}! Рады видеть вас в Оренбурге!</p>
+  </div>
+
+  <div class="section">
+    <h2>🌤️ Погода в Оренбурге</h2>
+    <div [ngClass]="{
+      'weather-cold': weather.temperature < 0,
+      'weather-warm': weather.temperature >= 0
+    }" class="weather-box">
+      <p>Температура: {{ weather.temperature }}°C</p>
+      <p>Ощущается как: {{ weather.feelsLike }}°C</p>
+      <p>Погода: {{ weather.description | uppercase }}</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🏛️ Достопримечательности Оренбурга</h2>
+    
+    <div *ngIf="isLoggedIn" class="alert alert-info">
+      Вы вошли как житель Оренбурга - {{ userName }}
+    </div>
+
+    <ul class="attractions-list">
+      <li *ngFor="let attraction of attractions; let i = index" 
+          [class.even]="i % 2 === 0" 
+          [class.odd]="i % 2 !== 0">
+        <span>{{ i + 1 }}. {{ attraction }}</span>
+        <button (click)="removeAttraction(i)" class="btn btn-danger">
+          ❌ Удалить
+        </button>
+      </li>
+    </ul>
+
+    <div class="add-form">
+      <input type="text" [(ngModel)]="newAttraction" 
+             placeholder="Предложите новую достопримечательность" 
+             class="form-control">
+      <button (click)="addAttraction()" 
+              [disabled]="!newAttraction.trim()" 
+              class="btn btn-primary">
+        ✅ Добавить
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📅 Исторические даты</h2>
+    <div *ngFor="let date of historicalDates" class="history-item">
+      <strong>{{ date.year }}</strong> - {{ date.event }}
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🔧 Пайпы для данных</h2>
+    <p><strong>Текущая дата:</strong> {{ currentDate | date:'dd.MM.yyyy HH:mm' }}</p>
+    <p><strong>Название города в верхнем регистре:</strong> {{ cityInfo.name | uppercase }}</p>
+    <p><strong>Население с разделителями:</strong> {{ cityInfo.population | number }}</p>
+    <p><strong>Площадь в гектарах:</strong> {{ cityInfo.area * 100 | number }} га</p>
+  </div>
+
+  <div class="section">
+    <h2>🎨 Динамическое оформление</h2>
+    <div [ngStyle]="{
+      'font-size.px': 14 + attractions.length,
+      'color': attractions.length > 5 ? 'darkblue' : 'darkgreen',
+      'font-weight': attractions.length >= 5 ? 'bold' : 'normal'
+    }">
+      Количество достопримечательностей: {{ attractions.length }}
+      {{ attractions.length >= 5 ? ' - Богатое наследие!' : ' - Добавьте ещё!' }}
+    </div>
+  </div>
+</div>

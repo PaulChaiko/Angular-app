@@ -1,0 +1,158 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, #0055a5, #ffd700);
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+.section {
+  background: white;
+  margin: 20px 0;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.info-item {
+  padding: 10px;
+  background: #e8f4ff;
+  border-radius: 5px;
+  border-left: 4px solid #0055a5;
+}
+
+.weather-box {
+  padding: 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.weather-cold {
+  background: #e3f2fd;
+  border: 2px solid #2196f3;
+}
+
+.weather-warm {
+  background: #fff3e0;
+  border: 2px solid #ff9800;
+}
+
+.attractions-list {
+  list-style: none;
+  padding: 0;
+}
+
+.attractions-list li {
+  padding: 12px;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 5px;
+}
+
+.even {
+  background-color: #f8f9fa;
+}
+
+.odd {
+  background-color: #e9ecef;
+}
+
+.history-item {
+  padding: 8px;
+  margin: 5px 0;
+  background: #fff9e6;
+  border-left: 3px solid #ffc107;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: #0055a5;
+  color: white;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.add-form input {
+  flex: 1;
+}
+
+.alert {
+  padding: 12px;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+.alert-info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .add-form {
+    flex-direction: column;
+  }
+  
+  .attractions-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
